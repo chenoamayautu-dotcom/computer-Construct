@@ -1,0 +1,2445 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>计算机组成原理 · 思维导图</title>
+		<style>
+			@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600&family=Noto+Sans+SC:wght@300;400;500;700&display=swap');
+
+			:root {
+				--bg: #0D1117;
+				--surface: #161B22;
+				--card: #1A2233;
+				--card-hover: #1E2A3A;
+				--border: #2D4A6B;
+				--text: #E6EDF3;
+				--text-dim: #8B949E;
+				--text-muted: #555F6D;
+				--blue: #4A9EFF;
+				--orange: #FF8C42;
+				--green: #3FB950;
+				--purple: #BC8CFF;
+				--cyan: #39D5D5;
+				--red: #FF6B6B;
+				--yellow: #F0C04A;
+			}
+
+			* {
+				margin: 0;
+				padding: 0;
+				box-sizing: border-box;
+			}
+
+			body {
+				background: var(--bg);
+				color: var(--text);
+				font-family: 'Noto Sans SC', sans-serif;
+				min-height: 100vh;
+				overflow-x: hidden;
+				font-size: 14px;
+			}
+
+			header {
+				padding: 18px 36px;
+				border-bottom: 1px solid var(--border);
+				display: flex;
+				align-items: center;
+				gap: 16px;
+				position: sticky;
+				top: 0;
+				background: rgba(13, 17, 23, 0.95);
+				backdrop-filter: blur(12px);
+				z-index: 100;
+			}
+
+			.chip {
+				font-family: 'JetBrains Mono', monospace;
+				font-size: 10px;
+				color: var(--blue);
+				border: 1px solid var(--blue);
+				padding: 3px 8px;
+				border-radius: 3px;
+				letter-spacing: 1px;
+			}
+
+			header h1 {
+				font-size: 18px;
+				font-weight: 700;
+			}
+
+			header h1 span {
+				color: var(--blue);
+			}
+
+			.header-right {
+				margin-left: auto;
+				display: flex;
+				align-items: center;
+				gap: 16px;
+			}
+
+			.search-box {
+				background: var(--surface);
+				border: 1px solid var(--border);
+				border-radius: 6px;
+				padding: 6px 12px;
+				color: var(--text);
+				font-size: 12px;
+				outline: none;
+				width: 200px;
+				font-family: 'Noto Sans SC', sans-serif;
+			}
+
+			.search-box:focus {
+				border-color: var(--blue);
+			}
+
+			.header-meta {
+				font-family: 'JetBrains Mono', monospace;
+				font-size: 11px;
+				color: var(--text-dim);
+			}
+
+			.layout {
+				display: flex;
+				min-height: calc(100vh - 61px);
+			}
+
+			.sidebar {
+				width: 210px;
+				flex-shrink: 0;
+				border-right: 1px solid var(--border);
+				padding: 20px 0;
+				position: sticky;
+				top: 61px;
+				height: calc(100vh - 61px);
+				overflow-y: auto;
+			}
+
+			.sidebar-label {
+				font-family: 'JetBrains Mono', monospace;
+				font-size: 9px;
+				color: var(--text-muted);
+				letter-spacing: 2px;
+				padding: 0 16px 8px;
+				text-transform: uppercase;
+			}
+
+			.nav-item {
+				display: flex;
+				align-items: center;
+				gap: 9px;
+				padding: 8px 16px;
+				cursor: pointer;
+				font-size: 12.5px;
+				color: var(--text-dim);
+				border-left: 2px solid transparent;
+				transition: all 0.2s;
+				line-height: 1.4;
+			}
+
+			.nav-item:hover,
+			.nav-item.active {
+				color: var(--text);
+				background: rgba(74, 158, 255, 0.05);
+			}
+
+			.nav-item.active {
+				border-left-color: var(--blue);
+				color: var(--blue);
+			}
+
+			.nav-dot {
+				width: 6px;
+				height: 6px;
+				border-radius: 50%;
+				flex-shrink: 0;
+			}
+
+			.nav-count {
+				margin-left: auto;
+				font-family: 'JetBrains Mono', monospace;
+				font-size: 10px;
+				color: var(--text-muted);
+			}
+
+			.main {
+				flex: 1;
+				padding: 28px 36px;
+				overflow-y: auto;
+			}
+
+			.progress-bar {
+				height: 2px;
+				background: var(--border);
+				border-radius: 2px;
+				margin-bottom: 24px;
+			}
+
+			.progress-fill {
+				height: 100%;
+				background: linear-gradient(90deg, var(--blue), var(--purple));
+				border-radius: 2px;
+				transition: width 0.1s;
+			}
+
+			.chapter {
+				margin-bottom: 40px;
+				scroll-margin-top: 80px;
+			}
+
+			.chapter-header {
+				display: flex;
+				align-items: center;
+				gap: 12px;
+				margin-bottom: 16px;
+				cursor: pointer;
+				user-select: none;
+			}
+
+			.ch-num {
+				font-family: 'JetBrains Mono', monospace;
+				font-size: 10px;
+				padding: 4px 8px;
+				border-radius: 3px;
+				letter-spacing: 1px;
+				border: 1px solid;
+			}
+
+			.ch-title {
+				font-size: 16px;
+				font-weight: 700;
+				flex: 1;
+			}
+
+			.ch-toggle {
+				font-size: 12px;
+				color: var(--text-dim);
+				transition: transform 0.3s;
+				font-family: 'JetBrains Mono', monospace;
+			}
+
+			.ch-toggle.collapsed {
+				transform: rotate(-90deg);
+			}
+
+			.chapter-line {
+				height: 1px;
+				background: linear-gradient(90deg, var(--border), transparent);
+				margin-bottom: 18px;
+			}
+
+			.nodes-grid {
+				display: grid;
+				grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+				gap: 12px;
+			}
+
+			/* 节点 */
+			.node {
+				background: var(--card);
+				border: 1px solid var(--border);
+				border-radius: 8px;
+				overflow: hidden;
+				transition: all 0.2s;
+				cursor: pointer;
+			}
+
+			.node:hover {
+				background: var(--card-hover);
+				border-color: var(--nc, var(--blue));
+				box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4), 0 0 10px var(--ng, rgba(74, 158, 255, 0.15));
+			}
+
+			.node-head {
+				padding: 14px 16px 10px;
+				border-left: 3px solid var(--nc, var(--blue));
+			}
+
+			.node-title-row {
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				margin-bottom: 8px;
+			}
+
+			.node-title {
+				font-size: 13.5px;
+				font-weight: 600;
+			}
+
+			.node-arrow {
+				font-size: 11px;
+				color: var(--text-muted);
+				transition: transform 0.25s;
+				font-family: 'JetBrains Mono', monospace;
+			}
+
+			.node.open .node-arrow {
+				transform: rotate(90deg);
+			}
+
+			.node-meta {
+				display: flex;
+				align-items: center;
+				gap: 8px;
+				flex-wrap: wrap;
+			}
+
+			.badge {
+				font-family: 'JetBrains Mono', monospace;
+				font-size: 9px;
+				padding: 2px 6px;
+				border-radius: 2px;
+				font-weight: 600;
+				letter-spacing: 0.5px;
+			}
+
+			.badge-hot {
+				background: rgba(255, 140, 66, 0.15);
+				color: var(--orange);
+				border: 1px solid rgba(255, 140, 66, 0.3);
+			}
+
+			.badge-core {
+				background: rgba(74, 158, 255, 0.15);
+				color: var(--blue);
+				border: 1px solid rgba(74, 158, 255, 0.3);
+			}
+
+			.badge-calc {
+				background: rgba(240, 192, 74, 0.15);
+				color: var(--yellow);
+				border: 1px solid rgba(240, 192, 74, 0.3);
+			}
+
+			.stars {
+				font-size: 10px;
+				letter-spacing: 1px;
+			}
+
+			/* 展开内容 */
+			.node-body {
+				display: none;
+				border-top: 1px solid rgba(255, 255, 255, 0.05);
+			}
+
+			.node.open .node-body {
+				display: block;
+			}
+
+			.section {
+				padding: 12px 16px;
+				border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+			}
+
+			.section:last-child {
+				border-bottom: none;
+			}
+
+			.section-label {
+				font-family: 'JetBrains Mono', monospace;
+				font-size: 9px;
+				letter-spacing: 2px;
+				text-transform: uppercase;
+				margin-bottom: 8px;
+				opacity: 0.7;
+			}
+
+			.kv-list {
+				display: flex;
+				flex-direction: column;
+				gap: 5px;
+			}
+
+			.kv {
+				display: flex;
+				gap: 8px;
+				font-size: 12px;
+				line-height: 1.6;
+				color: var(--text-dim);
+			}
+
+			.kv-dot {
+				color: var(--nc, var(--blue));
+				flex-shrink: 0;
+				font-size: 11px;
+				margin-top: 2px;
+			}
+
+			/* 公式块 */
+			.formula-block {
+				background: rgba(0, 0, 0, 0.3);
+				border: 1px solid rgba(255, 255, 255, 0.06);
+				border-radius: 5px;
+				padding: 10px 12px;
+				margin: 4px 0;
+				font-family: 'JetBrains Mono', monospace;
+				font-size: 11.5px;
+				color: var(--yellow);
+				line-height: 1.8;
+			}
+
+			.formula-comment {
+				color: var(--text-muted);
+				font-size: 10.5px;
+				margin-top: 2px;
+				font-family: 'Noto Sans SC', sans-serif;
+			}
+
+			/* 易错/技巧 */
+			.tip-block {
+				background: rgba(255, 140, 66, 0.06);
+				border-left: 2px solid var(--orange);
+				border-radius: 0 4px 4px 0;
+				padding: 8px 12px;
+				margin: 4px 0;
+				font-size: 12px;
+				color: var(--text-dim);
+				line-height: 1.7;
+			}
+
+			.tip-block strong {
+				color: var(--orange);
+			}
+
+			.info-block {
+				background: rgba(74, 158, 255, 0.06);
+				border-left: 2px solid var(--blue);
+				border-radius: 0 4px 4px 0;
+				padding: 8px 12px;
+				margin: 4px 0;
+				font-size: 12px;
+				color: var(--text-dim);
+				line-height: 1.7;
+			}
+
+			.info-block strong {
+				color: var(--blue);
+			}
+
+			/* 表格 */
+			.mini-table {
+				width: 100%;
+				border-collapse: collapse;
+				font-size: 11.5px;
+				margin: 4px 0;
+			}
+
+			.mini-table th {
+				background: rgba(255, 255, 255, 0.05);
+				color: var(--text-dim);
+				padding: 5px 8px;
+				text-align: left;
+				font-weight: 500;
+				border: 1px solid rgba(255, 255, 255, 0.06);
+			}
+
+			.mini-table td {
+				padding: 5px 8px;
+				border: 1px solid rgba(255, 255, 255, 0.05);
+				color: var(--text-dim);
+				line-height: 1.5;
+			}
+
+			.mini-table tr:hover td {
+				background: rgba(255, 255, 255, 0.02);
+			}
+
+			/* 搜索高亮 */
+			.highlight {
+				background: rgba(240, 192, 74, 0.3);
+				border-radius: 2px;
+				color: var(--yellow);
+			}
+
+			.node.hidden-search {
+				display: none;
+			}
+
+			::-webkit-scrollbar {
+				width: 4px;
+			}
+
+			::-webkit-scrollbar-thumb {
+				background: var(--border);
+				border-radius: 2px;
+			}
+		</style>
+	</head>
+	<body>
+
+		<header>
+			<span class="chip">408</span>
+			<h1>计算机组成原理 <span>知识图谱</span></h1>
+			<div class="header-right">
+				<input class="search-box" placeholder="🔍 搜索知识点..." id="searchInput" oninput="doSearch(this.value)">
+				<span class="header-meta">6章 · 27个知识点</span>
+			</div>
+		</header>
+
+		<div class="layout">
+			<nav class="sidebar">
+				<div class="sidebar-label">章节</div>
+				<div class="nav-item active" onclick="navTo('ch1',this)"><span class="nav-dot"
+						style="background:#4A9EFF"></span>系统概述<span class="nav-count">3</span></div>
+				<div class="nav-item" onclick="navTo('ch2',this)"><span class="nav-dot"
+						style="background:#FF8C42"></span>数据表示与运算<span class="nav-count">5</span></div>
+				<div class="nav-item" onclick="navTo('ch3',this)"><span class="nav-dot"
+						style="background:#3FB950"></span>存储器层次<span class="nav-count">5</span></div>
+				<div class="nav-item" onclick="navTo('ch4',this)"><span class="nav-dot"
+						style="background:#BC8CFF"></span>指令系统<span class="nav-count">4</span></div>
+				<div class="nav-item" onclick="navTo('ch5',this)"><span class="nav-dot"
+						style="background:#39D5D5"></span>中央处理器<span class="nav-count">5</span></div>
+				<div class="nav-item" onclick="navTo('ch6',this)"><span class="nav-dot"
+						style="background:#FF6B6B"></span>总线与I/O<span class="nav-count">5</span></div>
+			</nav>
+
+			<main class="main">
+				<div class="progress-bar">
+					<div class="progress-fill" id="prog" style="width:0%"></div>
+				</div>
+
+				<!-- ═══════════════ CH1 ═══════════════ -->
+				<section class="chapter" id="ch1">
+					<div class="chapter-header" onclick="toggleCh('ch1')">
+						<span class="ch-num"
+							style="color:#4A9EFF;border-color:rgba(74,158,255,0.4);background:rgba(74,158,255,0.08)">CH
+							01</span>
+						<span class="ch-title">计算机系统概述</span>
+						<span class="ch-toggle" id="btn-ch1">▼</span>
+					</div>
+					<div class="chapter-line"></div>
+					<div id="body-ch1">
+						<div class="nodes-grid">
+
+							<!-- 1.1 -->
+							<div class="node" style="--nc:#4A9EFF;--ng:rgba(74,158,255,0.15)"
+								onclick="toggleNode(this)">
+								<div class="node-head">
+									<div class="node-title-row"><span class="node-title">冯·诺依曼体系结构</span><span
+											class="node-arrow">›</span></div>
+									<div class="node-meta"><span class="badge badge-core">核心</span><span class="stars"
+											style="color:#4A9EFF">★★★★☆</span></div>
+								</div>
+								<div class="node-body">
+									<div class="section">
+										<div class="section-label" style="color:#4A9EFF">核心思想</div>
+										<div class="kv-list">
+											<div class="kv"><span class="kv-dot">▸</span>存储程序原理：程序和数据以同等地位存于存储器，按地址访问
+											</div>
+											<div class="kv"><span
+													class="kv-dot">▸</span>五大部件：运算器（ALU）、控制器（CU）、存储器（MEM）、输入设备、输出设备
+											</div>
+											<div class="kv"><span class="kv-dot">▸</span>早期以运算器为中心；现代改为以<b
+													style="color:#4A9EFF">存储器为中心</b>，提高并行度</div>
+											<div class="kv"><span class="kv-dot">▸</span>指令和数据均以二进制表示，指令由操作码+地址码组成</div>
+										</div>
+									</div>
+									<div class="section">
+										<div class="section-label" style="color:#4A9EFF">五大部件职责</div>
+										<table class="mini-table">
+											<tr>
+												<th>部件</th>
+												<th>职责</th>
+												<th>主要寄存器</th>
+											</tr>
+											<tr>
+												<td>运算器</td>
+												<td>算术/逻辑运算</td>
+												<td>ACC、MQ、X</td>
+											</tr>
+											<tr>
+												<td>控制器</td>
+												<td>取指、译码、发控制信号</td>
+												<td>PC、IR、MAR、MDR</td>
+											</tr>
+											<tr>
+												<td>存储器</td>
+												<td>存放程序和数据</td>
+												<td>主存（RAM）</td>
+											</tr>
+											<tr>
+												<td>输入</td>
+												<td>外界信息→计算机</td>
+												<td>键盘、鼠标等</td>
+											</tr>
+											<tr>
+												<td>输出</td>
+												<td>计算机信息→外界</td>
+												<td>显示器、打印机等</td>
+											</tr>
+										</table>
+									</div>
+									<div class="section">
+										<div class="tip-block"><strong>⚠ 易错：</strong>MAR存放地址，MDR存放数据（或指令）。取指时
+											PC→MAR→内存→MDR→IR，然后 PC 自动加1（或加指令字节数）。</div>
+									</div>
+								</div>
+							</div>
+
+							<!-- 1.2 -->
+							<div class="node" style="--nc:#4A9EFF;--ng:rgba(74,158,255,0.15)"
+								onclick="toggleNode(this)">
+								<div class="node-head">
+									<div class="node-title-row"><span class="node-title">计算机层次结构</span><span
+											class="node-arrow">›</span></div>
+									<div class="node-meta"><span class="badge badge-core">基础</span><span class="stars"
+											style="color:#4A9EFF">★★★☆☆</span></div>
+								</div>
+								<div class="node-body">
+									<div class="section">
+										<div class="section-label" style="color:#4A9EFF">六层抽象</div>
+										<div class="kv-list">
+											<div class="kv"><span class="kv-dot">▸</span>第6层：用户程序（高级语言）</div>
+											<div class="kv"><span class="kv-dot">▸</span>第5层：高级语言层（编译器翻译）</div>
+											<div class="kv"><span class="kv-dot">▸</span>第4层：操作系统层（系统调用）</div>
+											<div class="kv"><span class="kv-dot">▸</span>第3层：指令集架构层 ISA（汇编语言）</div>
+											<div class="kv"><span class="kv-dot">▸</span>第2层：微体系结构层（微程序/硬布线）</div>
+											<div class="kv"><span class="kv-dot">▸</span>第1层：数字逻辑层（门电路、触发器）</div>
+										</div>
+									</div>
+									<div class="section">
+										<div class="section-label" style="color:#4A9EFF">翻译 vs 解释</div>
+										<div class="kv-list">
+											<div class="kv"><span class="kv-dot">▸</span>翻译（编译）：将高级语言一次性翻译为机器码再执行（C语言）
+											</div>
+											<div class="kv"><span
+													class="kv-dot">▸</span>解释：边翻译边执行，不生成目标文件（Python、MATLAB）</div>
+										</div>
+									</div>
+								</div>
+							</div>
+
+							<!-- 1.3 -->
+							<div class="node" style="--nc:#4A9EFF;--ng:rgba(74,158,255,0.15)"
+								onclick="toggleNode(this)">
+								<div class="node-head">
+									<div class="node-title-row"><span class="node-title">性能指标</span><span
+											class="node-arrow">›</span></div>
+									<div class="node-meta"><span class="badge badge-hot">高频</span><span
+											class="badge badge-calc">计算</span><span class="stars"
+											style="color:#4A9EFF">★★★★☆</span></div>
+								</div>
+								<div class="node-body">
+									<div class="section">
+										<div class="section-label" style="color:#4A9EFF">核心公式</div>
+										<div class="formula-block">
+											CPU执行时间 = 指令数(IC) × CPI / 时钟频率(f)
+											<div class="formula-comment">CPI = 每条指令平均时钟周期数</div>
+										</div>
+										<div class="formula-block">
+											MIPS = IC / (执行时间 × 10⁶) = f / (CPI × 10⁶)
+											<div class="formula-comment">每秒百万条指令，不同机器MIPS不可直接比较</div>
+										</div>
+										<div class="formula-block">
+											FLOPS = 每秒浮点运算次数（科学计算常用）
+										</div>
+									</div>
+									<div class="section">
+										<div class="section-label" style="color:#4A9EFF">其他指标</div>
+										<div class="kv-list">
+											<div class="kv"><span class="kv-dot">▸</span>主频：时钟频率（Hz），时钟周期 = 1/f</div>
+											<div class="kv"><span class="kv-dot">▸</span>吞吐量：单位时间内完成的任务数</div>
+											<div class="kv"><span class="kv-dot">▸</span>响应时间：从提交任务到获得结果的时间</div>
+											<div class="kv"><span class="kv-dot">▸</span>带宽：单位时间传输的数据量（b/s）</div>
+											<div class="kv"><span class="kv-dot">▸</span>字长：CPU一次处理数据的位数（32/64位）</div>
+										</div>
+									</div>
+									<div class="section">
+										<div class="tip-block"><strong>⚠
+												易错：</strong>主频高不等于性能好，还要看CPI。MIPS不考虑指令复杂度，跨架构比较无意义。</div>
+									</div>
+								</div>
+							</div>
+
+						</div>
+					</div>
+				</section>
+
+				<!-- ═══════════════ CH2 ═══════════════ -->
+				<section class="chapter" id="ch2">
+					<div class="chapter-header" onclick="toggleCh('ch2')">
+						<span class="ch-num"
+							style="color:#FF8C42;border-color:rgba(255,140,66,0.4);background:rgba(255,140,66,0.08)">CH
+							02</span>
+						<span class="ch-title">数据的表示和运算</span>
+						<span class="ch-toggle" id="btn-ch2">▼</span>
+					</div>
+					<div class="chapter-line"></div>
+					<div id="body-ch2">
+						<div class="nodes-grid">
+
+							<!-- 2.1 -->
+							<div class="node" style="--nc:#FF8C42;--ng:rgba(255,140,66,0.15)"
+								onclick="toggleNode(this)">
+								<div class="node-head">
+									<div class="node-title-row"><span class="node-title">数制与编码</span><span
+											class="node-arrow">›</span></div>
+									<div class="node-meta"><span class="badge badge-hot">必考</span><span
+											class="badge badge-calc">计算</span><span class="stars"
+											style="color:#FF8C42">★★★★★</span></div>
+								</div>
+								<div class="node-body">
+									<div class="section">
+										<div class="section-label" style="color:#FF8C42">进制转换</div>
+										<div class="kv-list">
+											<div class="kv"><span class="kv-dot"
+													style="color:#FF8C42">▸</span>十进制→二进制：整数部分除2取余（余数倒序），小数部分乘2取整</div>
+											<div class="kv"><span class="kv-dot"
+													style="color:#FF8C42">▸</span>二进制→十六进制：每4位二进制对应1位十六进制</div>
+											<div class="kv"><span class="kv-dot"
+													style="color:#FF8C42">▸</span>二进制→八进制：每3位对应1位八进制</div>
+										</div>
+										<div class="formula-block" style="color:#FF8C42">
+											(1101.01)₂ = 1×2³+1×2²+0×2¹+1×2⁰+0×2⁻¹+1×2⁻² = (13.25)₁₀
+										</div>
+									</div>
+									<div class="section">
+										<div class="section-label" style="color:#FF8C42">BCD编码</div>
+										<table class="mini-table">
+											<tr>
+												<th>十进制</th>
+												<th>8421 BCD</th>
+												<th>余3码</th>
+												<th>格雷码</th>
+											</tr>
+											<tr>
+												<td>0</td>
+												<td>0000</td>
+												<td>0011</td>
+												<td>0000</td>
+											</tr>
+											<tr>
+												<td>1</td>
+												<td>0001</td>
+												<td>0100</td>
+												<td>0001</td>
+											</tr>
+											<tr>
+												<td>9</td>
+												<td>1001</td>
+												<td>1100</td>
+												<td>1101</td>
+											</tr>
+										</table>
+										<div class="kv-list" style="margin-top:8px">
+											<div class="kv"><span class="kv-dot"
+													style="color:#FF8C42">▸</span>格雷码特性：相邻两码只有1位不同，用于减少数字电路中的错误</div>
+											<div class="kv"><span class="kv-dot" style="color:#FF8C42">▸</span>余3码 =
+												8421码 + 0011，便于BCD加法（大于9时自动进位）</div>
+										</div>
+									</div>
+									<div class="section">
+										<div class="section-label" style="color:#FF8C42">校验码</div>
+										<div class="kv-list">
+											<div class="kv"><span class="kv-dot"
+													style="color:#FF8C42">▸</span>奇偶校验：只能检1位错，不能纠错；偶校验使"1"的个数为偶数</div>
+											<div class="kv"><span class="kv-dot"
+													style="color:#FF8C42">▸</span>海明码：可纠1位错，检2位错；需要 r 位校验位满足 2ʳ ≥ n+r+1
+											</div>
+											<div class="kv"><span class="kv-dot"
+													style="color:#FF8C42">▸</span>CRC循环冗余校验：能检多位错，常用于通信（不能纠错）</div>
+										</div>
+										<div class="formula-block" style="color:#FF8C42">
+											海明码：校验位位置为 2⁰, 2¹, 2², …（即位置1,2,4,8,…）
+										</div>
+									</div>
+								</div>
+							</div>
+
+							<!-- 2.2 -->
+							<div class="node" style="--nc:#FF8C42;--ng:rgba(255,140,66,0.15)"
+								onclick="toggleNode(this)">
+								<div class="node-head">
+									<div class="node-title-row"><span class="node-title">定点数的表示</span><span
+											class="node-arrow">›</span></div>
+									<div class="node-meta"><span class="badge badge-hot">必考</span><span
+											class="badge badge-calc">计算</span><span class="stars"
+											style="color:#FF8C42">★★★★★</span></div>
+								</div>
+								<div class="node-body">
+									<div class="section">
+										<div class="section-label" style="color:#FF8C42">四种编码对比（n位含符号位）</div>
+										<table class="mini-table">
+											<tr>
+												<th>编码</th>
+												<th>正数</th>
+												<th>负数转换</th>
+												<th>表示范围（n位）</th>
+												<th>特点</th>
+											</tr>
+											<tr>
+												<td>原码</td>
+												<td>符号0+真值</td>
+												<td>符号1+真值</td>
+												<td>-(2ⁿ⁻¹-1) ~ +(2ⁿ⁻¹-1)</td>
+												<td>有±0，乘除用</td>
+											</tr>
+											<tr>
+												<td>反码</td>
+												<td>同原码</td>
+												<td>原码除符号位全取反</td>
+												<td>同原码</td>
+												<td>有±0，过渡用</td>
+											</tr>
+											<tr>
+												<td>补码</td>
+												<td>同原码</td>
+												<td>反码+1</td>
+												<td>-2ⁿ⁻¹ ~ +(2ⁿ⁻¹-1)</td>
+												<td>唯一0，加减法</td>
+											</tr>
+											<tr>
+												<td>移码</td>
+												<td colspan="2">补码符号位取反</td>
+												<td>同补码</td>
+												<td>浮点数阶码</td>
+											</tr>
+										</table>
+									</div>
+									<div class="section">
+										<div class="section-label" style="color:#FF8C42">补码关键规律</div>
+										<div class="kv-list">
+											<div class="kv"><span class="kv-dot"
+													style="color:#FF8C42">▸</span>负数补码快速求法：从最低位向左，找到第一个1，该1左边各位全取反</div>
+											<div class="kv"><span class="kv-dot"
+													style="color:#FF8C42">▸</span>补码→真值：若符号位为1，各位取反加1得真值（负数）</div>
+											<div class="kv"><span class="kv-dot" style="color:#FF8C42">▸</span>8位补码：-128
+												~ +127；[-128]补 = 10000000（无对应原码！）</div>
+											<div class="kv"><span class="kv-dot"
+													style="color:#FF8C42">▸</span>符号扩展：补码符号位向左扩展；如 1011 → 11111011（-5不变）
+											</div>
+										</div>
+										<div class="tip-block"><strong>⚠
+												易错：</strong>-128的补码是10000000，但它没有原码形式（原码只能表示-127~+127）。[-128]补取反加1得到自身，这是个特例。
+										</div>
+									</div>
+									<div class="section">
+										<div class="section-label" style="color:#FF8C42">真题常考点</div>
+										<div class="kv-list">
+											<div class="kv"><span class="kv-dot"
+													style="color:#FF8C42">▸</span>给出某编码，判断其原/反/补码下的值</div>
+											<div class="kv"><span class="kv-dot"
+													style="color:#FF8C42">▸</span>n位补码能表示的整数个数为 2ⁿ（比原码多1个）</div>
+											<div class="kv"><span class="kv-dot" style="color:#FF8C42">▸</span>移码 =
+												补码符号位取反（正数符号位1，负数符号位0）</div>
+										</div>
+									</div>
+								</div>
+							</div>
+
+							<!-- 2.3 -->
+							<div class="node" style="--nc:#FF8C42;--ng:rgba(255,140,66,0.15)"
+								onclick="toggleNode(this)">
+								<div class="node-head">
+									<div class="node-title-row"><span class="node-title">浮点数表示（IEEE 754）</span><span
+											class="node-arrow">›</span></div>
+									<div class="node-meta"><span class="badge badge-hot">高频</span><span
+											class="badge badge-calc">计算</span><span class="stars"
+											style="color:#FF8C42">★★★★★</span></div>
+								</div>
+								<div class="node-body">
+									<div class="section">
+										<div class="section-label" style="color:#FF8C42">IEEE 754格式</div>
+										<table class="mini-table">
+											<tr>
+												<th>格式</th>
+												<th>总位数</th>
+												<th>符号位</th>
+												<th>阶码（移码）</th>
+												<th>尾数（隐含1）</th>
+												<th>偏置值</th>
+											</tr>
+											<tr>
+												<td>单精度</td>
+												<td>32</td>
+												<td>1</td>
+												<td>8</td>
+												<td>23</td>
+												<td>127</td>
+											</tr>
+											<tr>
+												<td>双精度</td>
+												<td>64</td>
+												<td>1</td>
+												<td>11</td>
+												<td>52</td>
+												<td>1023</td>
+											</tr>
+										</table>
+									</div>
+									<div class="section">
+										<div class="section-label" style="color:#FF8C42">转换步骤（十进制→IEEE 754单精度）</div>
+										<div class="kv-list">
+											<div class="kv"><span class="kv-dot" style="color:#FF8C42">1.</span>确定符号位
+												S（正0负1）</div>
+											<div class="kv"><span class="kv-dot"
+													style="color:#FF8C42">2.</span>转为二进制，规格化：移动小数点使其为 1.xxxxx × 2ⁿ</div>
+											<div class="kv"><span class="kv-dot" style="color:#FF8C42">3.</span>阶码 E = n
+												+ 127（存移码），转为8位二进制</div>
+											<div class="kv"><span class="kv-dot" style="color:#FF8C42">4.</span>尾数 M =
+												xxxxx 部分（隐含最高位的1，只存小数部分，共23位）</div>
+										</div>
+										<div class="formula-block" style="color:#FF8C42">
+											值 = (-1)^S × 1.M × 2^(E-127) [规格化]
+											<div class="formula-comment">例：-6.5 = -110.1B = -1.101×2² → S=1,
+												E=2+127=129=10000001B, M=10100...0</div>
+										</div>
+									</div>
+									<div class="section">
+										<div class="section-label" style="color:#FF8C42">特殊值</div>
+										<table class="mini-table">
+											<tr>
+												<th>阶码E</th>
+												<th>尾数M</th>
+												<th>含义</th>
+											</tr>
+											<tr>
+												<td>全0</td>
+												<td>全0</td>
+												<td>±0</td>
+											</tr>
+											<tr>
+												<td>全0</td>
+												<td>非0</td>
+												<td>非规格化数（无隐含1）</td>
+											</tr>
+											<tr>
+												<td>全1</td>
+												<td>全0</td>
+												<td>±∞（上溢）</td>
+											</tr>
+											<tr>
+												<td>全1</td>
+												<td>非0</td>
+												<td>NaN（不是一个数）</td>
+											</tr>
+										</table>
+									</div>
+									<div class="section">
+										<div class="tip-block"><strong>⚠
+												关键：</strong>精度由尾数位数决定（23位→约7位十进制精度）；范围由阶码决定（8位→约±10³⁸）。浮点数不能精确表示所有实数。
+										</div>
+									</div>
+								</div>
+							</div>
+
+							<!-- 2.4 -->
+							<div class="node" style="--nc:#FF8C42;--ng:rgba(255,140,66,0.15)"
+								onclick="toggleNode(this)">
+								<div class="node-head">
+									<div class="node-title-row"><span class="node-title">定点数运算</span><span
+											class="node-arrow">›</span></div>
+									<div class="node-meta"><span class="badge badge-hot">必考</span><span
+											class="badge badge-calc">计算</span><span class="stars"
+											style="color:#FF8C42">★★★★★</span></div>
+								</div>
+								<div class="node-body">
+									<div class="section">
+										<div class="section-label" style="color:#FF8C42">补码加减法</div>
+										<div class="formula-block" style="color:#FF8C42">
+											[A+B]补 = [A]补 + [B]补
+											[A-B]补 = [A]补 + [-B]补
+											[-B]补 = [B]补各位取反 + 1（连符号位一起取反加1）
+										</div>
+									</div>
+									<div class="section">
+										<div class="section-label" style="color:#FF8C42">溢出检测（重点！）</div>
+										<div class="kv-list">
+											<div class="kv"><span class="kv-dot"
+													style="color:#FF8C42">▸</span><b>双符号位法（变形补码）</b>：用2位表示符号，正常结果符号位为00或11
+											</div>
+											<div class="kv"><span class="kv-dot" style="color:#FF8C42">▸</span>符号位为 <b
+													style="color:#3FB950">01</b> → 正溢出（结果应为正但超出上界）</div>
+											<div class="kv"><span class="kv-dot" style="color:#FF8C42">▸</span>符号位为 <b
+													style="color:#FF6B6B">10</b> → 负溢出（结果应为负但超出下界）</div>
+											<div class="kv"><span class="kv-dot"
+													style="color:#FF8C42">▸</span>进位判断法：最高有效位进位 XOR 符号位进位 = 1 则溢出</div>
+										</div>
+									</div>
+									<div class="section">
+										<div class="section-label" style="color:#FF8C42">移位操作</div>
+										<table class="mini-table">
+											<tr>
+												<th>类型</th>
+												<th>左移补位</th>
+												<th>右移补位</th>
+												<th>用途</th>
+											</tr>
+											<tr>
+												<td>算术移位</td>
+												<td>补0</td>
+												<td>补符号位</td>
+												<td>有符号数×2÷2</td>
+											</tr>
+											<tr>
+												<td>逻辑移位</td>
+												<td>补0</td>
+												<td>补0</td>
+												<td>无符号数</td>
+											</tr>
+											<tr>
+												<td>循环移位</td>
+												<td>移出位补另端</td>
+												<td>同左</td>
+												<td>位操作、密码</td>
+											</tr>
+										</table>
+									</div>
+									<div class="section">
+										<div class="section-label" style="color:#FF8C42">乘法（Booth算法）</div>
+										<div class="kv-list">
+											<div class="kv"><span class="kv-dot"
+													style="color:#FF8C42">▸</span>Booth算法：比较当前位Yᵢ和低一位Yᵢ₋₁，01加[X]补，10加[-X]补，00/11不操作
+											</div>
+											<div class="kv"><span class="kv-dot"
+													style="color:#FF8C42">▸</span>n位数共需n步移位+1次累加</div>
+											<div class="kv"><span class="kv-dot"
+													style="color:#FF8C42">▸</span>原码一位乘：符号位单独处理（异或），数值部分按绝对值乘</div>
+										</div>
+									</div>
+									<div class="section">
+										<div class="tip-block"><strong>⚠ 常考题型：</strong>给出两个补码，做加减法并判断是否溢出；用双符号位验证。</div>
+									</div>
+								</div>
+							</div>
+
+							<!-- 2.5 -->
+							<div class="node" style="--nc:#FF8C42;--ng:rgba(255,140,66,0.15)"
+								onclick="toggleNode(this)">
+								<div class="node-head">
+									<div class="node-title-row"><span class="node-title">浮点数运算</span><span
+											class="node-arrow">›</span></div>
+									<div class="node-meta"><span class="badge badge-hot">重点</span><span
+											class="badge badge-calc">计算</span><span class="stars"
+											style="color:#FF8C42">★★★★☆</span></div>
+								</div>
+								<div class="node-body">
+									<div class="section">
+										<div class="section-label" style="color:#FF8C42">浮点加减法步骤（5步）</div>
+										<div class="kv-list">
+											<div class="kv"><span class="kv-dot"
+													style="color:#FF8C42">①</span><b>对阶</b>：小阶向大阶对齐（右移尾数，补符号位），防止精度损失
+											</div>
+											<div class="kv"><span class="kv-dot"
+													style="color:#FF8C42">②</span><b>尾数运算</b>：对齐后的尾数相加减（补码运算）</div>
+											<div class="kv"><span class="kv-dot"
+													style="color:#FF8C42">③</span><b>规格化</b>：左规（尾数左移，阶码减1）/
+												右规（尾数右移，阶码加1）</div>
+											<div class="kv"><span class="kv-dot"
+													style="color:#FF8C42">④</span><b>舍入</b>：0舍1入法 或 恒置1法（末位置1）</div>
+											<div class="kv"><span class="kv-dot"
+													style="color:#FF8C42">⑤</span><b>溢出检测</b>：阶码溢出→上溢/下溢；尾数溢出→右规后再检查
+											</div>
+										</div>
+									</div>
+									<div class="section">
+										<div class="section-label" style="color:#FF8C42">规格化条件</div>
+										<div class="kv-list">
+											<div class="kv"><span class="kv-dot"
+													style="color:#FF8C42">▸</span>原码尾数规格化：最高有效位为1（即 0.1xxxx 或 1.1xxxx
+												形式）</div>
+											<div class="kv"><span class="kv-dot"
+													style="color:#FF8C42">▸</span>补码尾数规格化：符号位与最高数值位不同（0.1xxx 或 1.0xxx）
+											</div>
+											<div class="kv"><span class="kv-dot"
+													style="color:#FF8C42">▸</span>需要左规：尾数双符号位同号（00.0xxx 或 11.1xxx）</div>
+											<div class="kv"><span class="kv-dot"
+													style="color:#FF8C42">▸</span>需要右规：尾数双符号位异号（01.xxx 或 10.xxx）→溢出
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+
+						</div>
+					</div>
+				</section>
+
+				<!-- ═══════════════ CH3 ═══════════════ -->
+				<section class="chapter" id="ch3">
+					<div class="chapter-header" onclick="toggleCh('ch3')">
+						<span class="ch-num"
+							style="color:#3FB950;border-color:rgba(63,185,80,0.4);background:rgba(63,185,80,0.08)">CH
+							03</span>
+						<span class="ch-title">存储器层次结构</span>
+						<span class="ch-toggle" id="btn-ch3">▼</span>
+					</div>
+					<div class="chapter-line"></div>
+					<div id="body-ch3">
+						<div class="nodes-grid">
+
+							<!-- 3.1 -->
+							<div class="node" style="--nc:#3FB950;--ng:rgba(63,185,80,0.15)" onclick="toggleNode(this)">
+								<div class="node-head">
+									<div class="node-title-row"><span class="node-title">存储器分类与层次</span><span
+											class="node-arrow">›</span></div>
+									<div class="node-meta"><span class="badge badge-core">基础</span><span class="stars"
+											style="color:#3FB950">★★★☆☆</span></div>
+								</div>
+								<div class="node-body">
+									<div class="section">
+										<div class="section-label" style="color:#3FB950">层次结构（由快到慢）</div>
+										<div class="kv-list">
+											<div class="kv"><span class="kv-dot"
+													style="color:#3FB950">▸</span>寄存器（CPU内部）→ 容量最小，速度最快（0.1ns级）</div>
+											<div class="kv"><span class="kv-dot"
+													style="color:#3FB950">▸</span>Cache（SRAM）→ 容量KB~MB级，速度1~10ns</div>
+											<div class="kv"><span class="kv-dot" style="color:#3FB950">▸</span>主存（DRAM）→
+												容量GB级，速度50~100ns</div>
+											<div class="kv"><span class="kv-dot" style="color:#3FB950">▸</span>磁盘（辅存）→
+												容量TB级，速度ms级</div>
+											<div class="kv"><span class="kv-dot"
+													style="color:#3FB950">▸</span>磁带/光盘（联机存储）→ 容量更大，速度最慢</div>
+										</div>
+									</div>
+									<div class="section">
+										<div class="section-label" style="color:#3FB950">RAM分类</div>
+										<table class="mini-table">
+											<tr>
+												<th>类型</th>
+												<th>存储元件</th>
+												<th>速度</th>
+												<th>集成度</th>
+												<th>功耗</th>
+												<th>用途</th>
+											</tr>
+											<tr>
+												<td>SRAM</td>
+												<td>触发器（6管）</td>
+												<td>快</td>
+												<td>低</td>
+												<td>大</td>
+												<td>Cache</td>
+											</tr>
+											<tr>
+												<td>DRAM</td>
+												<td>电容（1管）</td>
+												<td>慢</td>
+												<td>高</td>
+												<td>小</td>
+												<td>主存</td>
+											</tr>
+										</table>
+										<div class="kv-list" style="margin-top:8px">
+											<div class="kv"><span class="kv-dot"
+													style="color:#3FB950">▸</span>DRAM需要定时刷新（电容漏电），刷新周期约2ms</div>
+											<div class="kv"><span class="kv-dot"
+													style="color:#3FB950">▸</span>ROM：只读存储器，断电不丢失（PROM、EPROM、EEPROM、Flash）
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+
+							<!-- 3.2 -->
+							<div class="node" style="--nc:#3FB950;--ng:rgba(63,185,80,0.15)" onclick="toggleNode(this)">
+								<div class="node-head">
+									<div class="node-title-row"><span class="node-title">主存储器扩展</span><span
+											class="node-arrow">›</span></div>
+									<div class="node-meta"><span class="badge badge-hot">高频</span><span
+											class="badge badge-calc">计算</span><span class="stars"
+											style="color:#3FB950">★★★★★</span></div>
+								</div>
+								<div class="node-body">
+									<div class="section">
+										<div class="section-label" style="color:#3FB950">扩展方式</div>
+										<div class="kv-list">
+											<div class="kv"><span class="kv-dot"
+													style="color:#3FB950">▸</span><b>位扩展</b>：增加数据位数（字长），地址线不变，多片并联数据线
+											</div>
+											<div class="kv"><span class="kv-dot"
+													style="color:#3FB950">▸</span><b>字扩展</b>：增加存储单元数（容量），数据线不变，用片选信号CS区分
+											</div>
+											<div class="kv"><span class="kv-dot"
+													style="color:#3FB950">▸</span><b>字位同时扩展</b>：既加字数也加位数</div>
+										</div>
+										<div class="formula-block" style="color:#3FB950">
+											例：用 1K×4位 芯片 组成 4K×8位 存储器
+											位扩展：4位→8位，需 2 片并联（数据线合并）
+											字扩展：1K→4K，需 4 组（片选信号区分）
+											共需 2×4 = 8 片芯片
+										</div>
+									</div>
+									<div class="section">
+										<div class="section-label" style="color:#3FB950">地址译码（片选）</div>
+										<div class="kv-list">
+											<div class="kv"><span class="kv-dot"
+													style="color:#3FB950">▸</span>线选法：一根地址线选一片，地址不连续，适合小容量</div>
+											<div class="kv"><span class="kv-dot"
+													style="color:#3FB950">▸</span>译码片选法：译码器输出作为片选，地址连续，常用</div>
+											<div class="kv"><span class="kv-dot"
+													style="color:#3FB950">▸</span>高位地址线用于片间选择，低位地址线用于片内寻址</div>
+										</div>
+									</div>
+									<div class="section">
+										<div class="section-label" style="color:#3FB950">存储器与CPU的连接</div>
+										<div class="kv-list">
+											<div class="kv"><span class="kv-dot"
+													style="color:#3FB950">▸</span>地址线：CPU地址线≥存储器地址线（多余线用于片选）</div>
+											<div class="kv"><span class="kv-dot"
+													style="color:#3FB950">▸</span>数据线：必须位数匹配（通过位扩展实现）</div>
+											<div class="kv"><span class="kv-dot"
+													style="color:#3FB950">▸</span>控制线：WE（写使能）、OE（输出使能）、CS（片选）</div>
+										</div>
+									</div>
+								</div>
+							</div>
+
+							<!-- 3.3 -->
+							<div class="node" style="--nc:#3FB950;--ng:rgba(63,185,80,0.15)" onclick="toggleNode(this)">
+								<div class="node-head">
+									<div class="node-title-row"><span class="node-title">Cache 高速缓存</span><span
+											class="node-arrow">›</span></div>
+									<div class="node-meta"><span class="badge badge-hot">必考</span><span
+											class="badge badge-calc">计算</span><span class="stars"
+											style="color:#3FB950">★★★★★</span></div>
+								</div>
+								<div class="node-body">
+									<div class="section">
+										<div class="section-label" style="color:#3FB950">局部性原理</div>
+										<div class="kv-list">
+											<div class="kv"><span class="kv-dot"
+													style="color:#3FB950">▸</span><b>时间局部性</b>：最近访问的数据，近期可能再次访问（循环变量）
+											</div>
+											<div class="kv"><span class="kv-dot"
+													style="color:#3FB950">▸</span><b>空间局部性</b>：访问某单元，其邻近单元也可能被访问（数组顺序访问）
+											</div>
+										</div>
+									</div>
+									<div class="section">
+										<div class="section-label" style="color:#3FB950">三种映射方式对比</div>
+										<table class="mini-table">
+											<tr>
+												<th>映射方式</th>
+												<th>主存块→Cache行</th>
+												<th>命中率</th>
+												<th>实现复杂度</th>
+												<th>替换</th>
+											</tr>
+											<tr>
+												<td>直接映射</td>
+												<td>固定映射到某一行（模运算）</td>
+												<td>低</td>
+												<td>简单</td>
+												<td>无需选择</td>
+											</tr>
+											<tr>
+												<td>全相联映射</td>
+												<td>可映射到任意行</td>
+												<td>最高</td>
+												<td>最复杂</td>
+												<td>需要</td>
+											</tr>
+											<tr>
+												<td>组相联映射</td>
+												<td>先定组，组内全相联</td>
+												<td>较高</td>
+												<td>折中</td>
+												<td>组内替换</td>
+											</tr>
+										</table>
+										<div class="info-block"><strong>组相联：</strong>N路组相联 =
+											每组N行，主存块先映射到固定组，组内任意行。是直接映射和全相联的折中，实际CPU常用4路或8路组相联。</div>
+									</div>
+									<div class="section">
+										<div class="section-label" style="color:#3FB950">替换算法</div>
+										<div class="kv-list">
+											<div class="kv"><span class="kv-dot"
+													style="color:#3FB950">▸</span><b>FIFO</b>：先进先出，实现简单，但可能出现"抖动"（Belady异常）
+											</div>
+											<div class="kv"><span class="kv-dot"
+													style="color:#3FB950">▸</span><b>LRU</b>：最近最少使用，性能最好，需要记录使用时间，硬件成本高
+											</div>
+											<div class="kv"><span class="kv-dot"
+													style="color:#3FB950">▸</span><b>LFU</b>：最不经常使用，按访问频次，不常考</div>
+											<div class="kv"><span class="kv-dot"
+													style="color:#3FB950">▸</span><b>随机替换</b>：最简单，效果较差</div>
+										</div>
+									</div>
+									<div class="section">
+										<div class="section-label" style="color:#3FB950">写策略</div>
+										<div class="kv-list">
+											<div class="kv"><span class="kv-dot"
+													style="color:#3FB950">▸</span><b>写回法（Write
+													Back）</b>：只写Cache，替换时才写主存；速度快，需脏位标记</div>
+											<div class="kv"><span class="kv-dot"
+													style="color:#3FB950">▸</span><b>全写法（Write
+													Through）</b>：同时写Cache和主存；一致性好，速度慢</div>
+											<div class="kv"><span class="kv-dot"
+													style="color:#3FB950">▸</span>写不命中时：写分配法（装入Cache再写）vs 非写分配法（直接写主存）
+											</div>
+										</div>
+									</div>
+									<div class="section">
+										<div class="section-label" style="color:#3FB950">性能计算</div>
+										<div class="formula-block" style="color:#3FB950">
+											命中率 h = Cache命中次数 / 总访问次数
+											平均存取时间 = h × Tc + (1-h) × Tm [同时访问]
+											平均存取时间 = h × Tc + (1-h) × (Tc + Tm) [先Cache后主存]
+											<div class="formula-comment">Tc=Cache存取时间, Tm=主存存取时间</div>
+										</div>
+									</div>
+								</div>
+							</div>
+
+							<!-- 3.4 -->
+							<div class="node" style="--nc:#3FB950;--ng:rgba(63,185,80,0.15)" onclick="toggleNode(this)">
+								<div class="node-head">
+									<div class="node-title-row"><span class="node-title">虚拟存储器</span><span
+											class="node-arrow">›</span></div>
+									<div class="node-meta"><span class="badge badge-hot">高频</span><span
+											class="badge badge-calc">计算</span><span class="stars"
+											style="color:#3FB950">★★★★★</span></div>
+								</div>
+								<div class="node-body">
+									<div class="section">
+										<div class="section-label" style="color:#3FB950">三种管理方式</div>
+										<table class="mini-table">
+											<tr>
+												<th>方式</th>
+												<th>划分单位</th>
+												<th>地址结构</th>
+												<th>碎片类型</th>
+												<th>特点</th>
+											</tr>
+											<tr>
+												<td>页式</td>
+												<td>固定大小页</td>
+												<td>页号+页内偏移</td>
+												<td>内部碎片</td>
+												<td>实现简单，常用</td>
+											</tr>
+											<tr>
+												<td>段式</td>
+												<td>逻辑段（可变）</td>
+												<td>段号+段内偏移</td>
+												<td>外部碎片</td>
+												<td>符合程序逻辑</td>
+											</tr>
+											<tr>
+												<td>段页式</td>
+												<td>段内再分页</td>
+												<td>段号+页号+偏移</td>
+												<td>内部碎片</td>
+												<td>两次查表</td>
+											</tr>
+										</table>
+									</div>
+									<div class="section">
+										<div class="section-label" style="color:#3FB950">页式地址转换</div>
+										<div class="formula-block" style="color:#3FB950">
+											虚拟地址 = 页号(VPN) | 页内偏移(d)
+											物理地址 = 页帧号(PFN) | 页内偏移(d)
+											查页表：PFN = 页表[VPN]（若有效位=1，否则缺页故障）
+											<div class="formula-comment">页大小=2^k → 低k位为偏移，高位为页号</div>
+										</div>
+									</div>
+									<div class="section">
+										<div class="section-label" style="color:#3FB950">TLB快表</div>
+										<div class="kv-list">
+											<div class="kv"><span class="kv-dot" style="color:#3FB950">▸</span>TLB =
+												页表的Cache，存放最近使用的页表项（全相联或组相联）</div>
+											<div class="kv"><span class="kv-dot"
+													style="color:#3FB950">▸</span>访问顺序：TLB命中→直接得物理地址；TLB未命中→查主存页表→更新TLB
+											</div>
+											<div class="kv"><span class="kv-dot"
+													style="color:#3FB950">▸</span>TLB命中：1次内存访问（取数据）；未命中：2次内存访问（页表+数据）
+											</div>
+										</div>
+									</div>
+									<div class="section">
+										<div class="section-label" style="color:#3FB950">缺页处理</div>
+										<div class="kv-list">
+											<div class="kv"><span class="kv-dot"
+													style="color:#3FB950">▸</span>产生缺页异常→OS从磁盘调入该页→选择牺牲页（替换算法）→更新页表→重新执行
+											</div>
+											<div class="kv"><span class="kv-dot"
+													style="color:#3FB950">▸</span>替换算法：FIFO（Belady异常）、LRU（最优近似）、Clock算法（近似LRU）
+											</div>
+											<div class="kv"><span class="kv-dot"
+													style="color:#3FB950">▸</span>抖动（Thrashing）：进程频繁缺页，大量时间花在调页，工作集模型可解决
+											</div>
+										</div>
+										<div class="tip-block"><strong>⚠
+												注意：</strong>Cache缺失由硬件处理（透明）；TLB缺失一般由OS处理；缺页故障由OS处理，需要磁盘I/O。三者代价依次增大。
+										</div>
+									</div>
+								</div>
+							</div>
+
+							<!-- 3.5 -->
+							<div class="node" style="--nc:#3FB950;--ng:rgba(63,185,80,0.15)" onclick="toggleNode(this)">
+								<div class="node-head">
+									<div class="node-title-row"><span class="node-title">磁盘存储器</span><span
+											class="node-arrow">›</span></div>
+									<div class="node-meta"><span class="badge badge-calc">计算</span><span class="stars"
+											style="color:#3FB950">★★★☆☆</span></div>
+								</div>
+								<div class="node-body">
+									<div class="section">
+										<div class="section-label" style="color:#3FB950">磁盘结构</div>
+										<div class="kv-list">
+											<div class="kv"><span class="kv-dot"
+													style="color:#3FB950">▸</span>磁道（Track）：盘面上的同心圆，从外向内编号0, 1, 2…</div>
+											<div class="kv"><span class="kv-dot"
+													style="color:#3FB950">▸</span>扇区（Sector）：磁道的一段弧，是读写最小单位（通常512B）
+											</div>
+											<div class="kv"><span class="kv-dot"
+													style="color:#3FB950">▸</span>柱面（Cylinder）：所有盘面上相同编号的磁道组成柱面</div>
+										</div>
+									</div>
+									<div class="section">
+										<div class="section-label" style="color:#3FB950">存取时间计算</div>
+										<div class="formula-block" style="color:#3FB950">
+											存取时间 = 寻道时间 + 旋转延迟 + 传输时间
+											平均旋转延迟 = 1/(2r) [r为转速，单位转/s]
+											传输时间 = 数据量 / (r × 每磁道字节数)
+											<div class="formula-comment">例：7200rpm磁盘，平均旋转延迟 = 60/(2×7200) ≈ 4.2ms</div>
+										</div>
+									</div>
+									<div class="section">
+										<div class="section-label" style="color:#3FB950">磁盘调度算法</div>
+										<div class="kv-list">
+											<div class="kv"><span class="kv-dot"
+													style="color:#3FB950">▸</span>FCFS：按请求顺序服务，公平但效率低</div>
+											<div class="kv"><span class="kv-dot"
+													style="color:#3FB950">▸</span>SSTF（最短寻道时间优先）：贪心，可能饥饿</div>
+											<div class="kv"><span class="kv-dot"
+													style="color:#3FB950">▸</span>SCAN（电梯算法）：双向扫描，均匀服务</div>
+											<div class="kv"><span class="kv-dot"
+													style="color:#3FB950">▸</span>C-SCAN：单向扫描，端部不处理，更均匀</div>
+										</div>
+									</div>
+								</div>
+							</div>
+
+						</div>
+					</div>
+				</section>
+
+				<!-- ═══════════════ CH4 ═══════════════ -->
+				<section class="chapter" id="ch4">
+					<div class="chapter-header" onclick="toggleCh('ch4')">
+						<span class="ch-num"
+							style="color:#BC8CFF;border-color:rgba(188,140,255,0.4);background:rgba(188,140,255,0.08)">CH
+							04</span>
+						<span class="ch-title">指令系统</span>
+						<span class="ch-toggle" id="btn-ch4">▼</span>
+					</div>
+					<div class="chapter-line"></div>
+					<div id="body-ch4">
+						<div class="nodes-grid">
+
+							<!-- 4.1 -->
+							<div class="node" style="--nc:#BC8CFF;--ng:rgba(188,140,255,0.15)"
+								onclick="toggleNode(this)">
+								<div class="node-head">
+									<div class="node-title-row"><span class="node-title">指令格式设计</span><span
+											class="node-arrow">›</span></div>
+									<div class="node-meta"><span class="badge badge-hot">重点</span><span
+											class="badge badge-calc">计算</span><span class="stars"
+											style="color:#BC8CFF">★★★★☆</span></div>
+								</div>
+								<div class="node-body">
+									<div class="section">
+										<div class="section-label" style="color:#BC8CFF">按操作数地址数分类</div>
+										<table class="mini-table">
+											<tr>
+												<th>类型</th>
+												<th>格式</th>
+												<th>举例</th>
+												<th>特点</th>
+											</tr>
+											<tr>
+												<td>零地址</td>
+												<td>OP</td>
+												<td>HALT, NOP</td>
+												<td>堆栈机，操作数隐含在栈顶</td>
+											</tr>
+											<tr>
+												<td>一地址</td>
+												<td>OP A1</td>
+												<td>NOT A, INC A</td>
+												<td>另一操作数在ACC（累加器）</td>
+											</tr>
+											<tr>
+												<td>二地址</td>
+												<td>OP A1 A2</td>
+												<td>ADD R1, R2</td>
+												<td>最常见，A1=目的，A2=源</td>
+											</tr>
+											<tr>
+												<td>三地址</td>
+												<td>OP A1 A2 A3</td>
+												<td>ADD R1,R2,R3</td>
+												<td>RISC常用，指令较长</td>
+											</tr>
+										</table>
+									</div>
+									<div class="section">
+										<div class="section-label" style="color:#BC8CFF">扩展操作码</div>
+										<div class="kv-list">
+											<div class="kv"><span class="kv-dot"
+													style="color:#BC8CFF">▸</span>目的：在固定指令字长下，同时支持多种地址数的指令</div>
+											<div class="kv"><span class="kv-dot"
+													style="color:#BC8CFF">▸</span>原理：地址数少的指令，操作码字段更长（操作码位数扩展）</div>
+										</div>
+										<div class="formula-block" style="color:#BC8CFF">
+											例：16位指令，高4位为操作码
+											0000~1110（15个）：三地址指令（操作码4位）
+											1111 0000~1111 1110（15个）：二地址指令（操作码8位）
+											1111 1111 0000~...（更多）：一地址指令（操作码12位）
+										</div>
+										<div class="tip-block"><strong>⚠ 规则：</strong>短操作码不能是长操作码的前缀（类似哈夫曼编码的前缀码性质）。
+										</div>
+									</div>
+									<div class="section">
+										<div class="section-label" style="color:#BC8CFF">CISC vs RISC</div>
+										<table class="mini-table">
+											<tr>
+												<th>特征</th>
+												<th>CISC</th>
+												<th>RISC</th>
+											</tr>
+											<tr>
+												<td>指令数</td>
+												<td>多（数百条）</td>
+												<td>少（数十条）</td>
+											</tr>
+											<tr>
+												<td>指令长度</td>
+												<td>可变长</td>
+												<td>固定长</td>
+											</tr>
+											<tr>
+												<td>寻址方式</td>
+												<td>多种复杂方式</td>
+												<td>少，简单</td>
+											</tr>
+											<tr>
+												<td>寄存器数</td>
+												<td>较少</td>
+												<td>多（32+个）</td>
+											</tr>
+											<tr>
+												<td>微程序/硬布线</td>
+												<td>微程序为主</td>
+												<td>硬布线为主</td>
+											</tr>
+											<tr>
+												<td>代表</td>
+												<td>x86</td>
+												<td>ARM, MIPS, RISC-V</td>
+											</tr>
+										</table>
+									</div>
+								</div>
+							</div>
+
+							<!-- 4.2 -->
+							<div class="node" style="--nc:#BC8CFF;--ng:rgba(188,140,255,0.15)"
+								onclick="toggleNode(this)">
+								<div class="node-head">
+									<div class="node-title-row"><span class="node-title">寻址方式</span><span
+											class="node-arrow">›</span></div>
+									<div class="node-meta"><span class="badge badge-hot">必考</span><span
+											class="badge badge-calc">计算</span><span class="stars"
+											style="color:#BC8CFF">★★★★★</span></div>
+								</div>
+								<div class="node-body">
+									<div class="section">
+										<div class="section-label" style="color:#BC8CFF">8种寻址方式汇总</div>
+										<table class="mini-table">
+											<tr>
+												<th>寻址方式</th>
+												<th>有效地址EA</th>
+												<th>特点/用途</th>
+											</tr>
+											<tr>
+												<td>立即寻址</td>
+												<td>操作数在指令中（#imm）</td>
+												<td>最快，但数值固定</td>
+											</tr>
+											<tr>
+												<td>直接寻址</td>
+												<td>EA = A（地址码）</td>
+												<td>一次访存，地址受位数限制</td>
+											</tr>
+											<tr>
+												<td>间接寻址</td>
+												<td>EA = (A)（A存放地址）</td>
+												<td>多次访存，扩大寻址范围</td>
+											</tr>
+											<tr>
+												<td>寄存器寻址</td>
+												<td>操作数在寄存器Ri中</td>
+												<td>最快（不访存），RISC主力</td>
+											</tr>
+											<tr>
+												<td>寄存器间接</td>
+												<td>EA = (Ri)（Ri存地址）</td>
+												<td>一次访存，灵活</td>
+											</tr>
+											<tr>
+												<td>基址寻址</td>
+												<td>EA = (BR) + A</td>
+												<td>支持程序浮动，OS用于重定位</td>
+											</tr>
+											<tr>
+												<td>变址寻址</td>
+												<td>EA = (IX) + A</td>
+												<td>IX可修改，用于数组/循环</td>
+											</tr>
+											<tr>
+												<td>相对寻址</td>
+												<td>EA = (PC) + A</td>
+												<td>用于跳转指令，与PC相关</td>
+											</tr>
+										</table>
+									</div>
+									<div class="section">
+										<div class="tip-block"><strong>⚠ 基址 vs
+												变址：</strong>基址寻址中基址寄存器BR由OS设置（程序员不可随意改），形成进程地址空间；变址寻址中变址寄存器IX由程序员控制，用于遍历数组。
+										</div>
+										<div class="info-block"><strong>相对寻址注意：</strong>取指后PC已指向下一条指令，所以 EA = 下一条指令地址 +
+											偏移量A。考研题经常考这一点！</div>
+									</div>
+								</div>
+							</div>
+
+							<!-- 4.3 -->
+							<div class="node" style="--nc:#BC8CFF;--ng:rgba(188,140,255,0.15)"
+								onclick="toggleNode(this)">
+								<div class="node-head">
+									<div class="node-title-row"><span class="node-title">程序的机器级表示</span><span
+											class="node-arrow">›</span></div>
+									<div class="node-meta"><span class="badge badge-hot">高频</span><span class="stars"
+											style="color:#BC8CFF">★★★★☆</span></div>
+								</div>
+								<div class="node-body">
+									<div class="section">
+										<div class="section-label" style="color:#BC8CFF">常见指令类型</div>
+										<div class="kv-list">
+											<div class="kv"><span class="kv-dot"
+													style="color:#BC8CFF">▸</span>数据传送：MOV（寄存器←→存储器）、PUSH/POP（栈操作）、IN/OUT（I/O）
+											</div>
+											<div class="kv"><span class="kv-dot"
+													style="color:#BC8CFF">▸</span>算术：ADD、SUB、MUL、DIV、INC（加1）、DEC（减1）、NEG（取负）
+											</div>
+											<div class="kv"><span class="kv-dot"
+													style="color:#BC8CFF">▸</span>逻辑：AND、OR、NOT、XOR（异或）、TEST（与但不写回）
+											</div>
+											<div class="kv"><span class="kv-dot"
+													style="color:#BC8CFF">▸</span>移位：SHL/SAL（左移）、SHR（逻辑右移）、SAR（算术右移）
+											</div>
+											<div class="kv"><span class="kv-dot"
+													style="color:#BC8CFF">▸</span>控制转移：JMP（无条件）、JZ/JNZ/JG/JL等（条件）、CALL/RET（子程序）
+											</div>
+										</div>
+									</div>
+									<div class="section">
+										<div class="section-label" style="color:#BC8CFF">条件码（标志位）</div>
+										<table class="mini-table">
+											<tr>
+												<th>标志</th>
+												<th>含义</th>
+												<th>何时置1</th>
+											</tr>
+											<tr>
+												<td>ZF（零标志）</td>
+												<td>结果为0</td>
+												<td>运算结果为全0</td>
+											</tr>
+											<tr>
+												<td>SF（符号标志）</td>
+												<td>结果符号</td>
+												<td>结果最高位为1（负数）</td>
+											</tr>
+											<tr>
+												<td>CF（进位标志）</td>
+												<td>无符号溢出</td>
+												<td>最高位产生进位/借位</td>
+											</tr>
+											<tr>
+												<td>OF（溢出标志）</td>
+												<td>有符号溢出</td>
+												<td>补码运算溢出</td>
+											</tr>
+										</table>
+									</div>
+								</div>
+							</div>
+
+							<!-- 4.4 -->
+							<div class="node" style="--nc:#BC8CFF;--ng:rgba(188,140,255,0.15)"
+								onclick="toggleNode(this)">
+								<div class="node-head">
+									<div class="node-title-row"><span class="node-title">指令流水线概念</span><span
+											class="node-arrow">›</span></div>
+									<div class="node-meta"><span class="badge badge-core">预习</span><span class="stars"
+											style="color:#BC8CFF">★★★☆☆</span></div>
+								</div>
+								<div class="node-body">
+									<div class="section">
+										<div class="kv-list">
+											<div class="kv"><span class="kv-dot"
+													style="color:#BC8CFF">▸</span>指令系统决定了流水线的设计，RISC更适合流水（固定长度、规整格式）
+											</div>
+											<div class="kv"><span class="kv-dot"
+													style="color:#BC8CFF">▸</span>LOAD/STORE架构：只有加载和存储指令访存，其余指令在寄存器间操作
+											</div>
+											<div class="kv"><span class="kv-dot"
+													style="color:#BC8CFF">▸</span>详细内容见第五章CPU流水线部分</div>
+										</div>
+									</div>
+								</div>
+							</div>
+
+						</div>
+					</div>
+				</section>
+
+				<!-- ═══════════════ CH5 ═══════════════ -->
+				<section class="chapter" id="ch5">
+					<div class="chapter-header" onclick="toggleCh('ch5')">
+						<span class="ch-num"
+							style="color:#39D5D5;border-color:rgba(57,213,213,0.4);background:rgba(57,213,213,0.08)">CH
+							05</span>
+						<span class="ch-title">中央处理器</span>
+						<span class="ch-toggle" id="btn-ch5">▼</span>
+					</div>
+					<div class="chapter-line"></div>
+					<div id="body-ch5">
+						<div class="nodes-grid">
+
+							<!-- 5.1 -->
+							<div class="node" style="--nc:#39D5D5;--ng:rgba(57,213,213,0.15)"
+								onclick="toggleNode(this)">
+								<div class="node-head">
+									<div class="node-title-row"><span class="node-title">CPU寄存器与数据通路</span><span
+											class="node-arrow">›</span></div>
+									<div class="node-meta"><span class="badge badge-core">核心</span><span class="stars"
+											style="color:#39D5D5">★★★★☆</span></div>
+								</div>
+								<div class="node-body">
+									<div class="section">
+										<div class="section-label" style="color:#39D5D5">用户可见寄存器</div>
+										<div class="kv-list">
+											<div class="kv"><span class="kv-dot"
+													style="color:#39D5D5">▸</span>通用寄存器：存放操作数和中间结果（R0~Rn-1）</div>
+											<div class="kv"><span class="kv-dot" style="color:#39D5D5">▸</span>程序状态字
+												PSW（标志寄存器）：ZF、SF、CF、OF等条件码</div>
+											<div class="kv"><span class="kv-dot" style="color:#39D5D5">▸</span>程序计数器
+												PC：存放下一条指令地址（自动+1）</div>
+										</div>
+									</div>
+									<div class="section">
+										<div class="section-label" style="color:#39D5D5">用户不可见寄存器（控制/状态）</div>
+										<div class="kv-list">
+											<div class="kv"><span class="kv-dot"
+													style="color:#39D5D5">▸</span><b>MAR</b>（存储器地址寄存器）：存放访存地址，位数 =
+												地址总线位数</div>
+											<div class="kv"><span class="kv-dot"
+													style="color:#39D5D5">▸</span><b>MDR</b>（存储器数据寄存器）：存放从内存读/写的数据，位数 =
+												数据总线位数</div>
+											<div class="kv"><span class="kv-dot"
+													style="color:#39D5D5">▸</span><b>IR</b>（指令寄存器）：存放当前执行的指令</div>
+											<div class="kv"><span class="kv-dot"
+													style="color:#39D5D5">▸</span>暂存寄存器Y/Z：ALU输入输出的临时存储</div>
+										</div>
+									</div>
+									<div class="section">
+										<div class="section-label" style="color:#39D5D5">数据通路</div>
+										<div class="kv-list">
+											<div class="kv"><span class="kv-dot"
+													style="color:#39D5D5">▸</span>内部总线结构：各部件通过片内总线连接，需要总线仲裁</div>
+											<div class="kv"><span class="kv-dot"
+													style="color:#39D5D5">▸</span>专用连接结构：部件间直接连线，速度更快，但连线复杂</div>
+										</div>
+									</div>
+								</div>
+							</div>
+
+							<!-- 5.2 -->
+							<div class="node" style="--nc:#39D5D5;--ng:rgba(57,213,213,0.15)"
+								onclick="toggleNode(this)">
+								<div class="node-head">
+									<div class="node-title-row"><span class="node-title">指令执行过程详解</span><span
+											class="node-arrow">›</span></div>
+									<div class="node-meta"><span class="badge badge-hot">必考</span><span
+											class="badge badge-core">核心</span><span class="stars"
+											style="color:#39D5D5">★★★★★</span></div>
+								</div>
+								<div class="node-body">
+									<div class="section">
+										<div class="section-label" style="color:#39D5D5">取指周期（IF）微操作序列</div>
+										<div class="formula-block" style="color:#39D5D5">
+											PC → MAR // 将PC内容送MAR
+											MAR → 地址总线 → 内存 // 送地址到内存
+											内存[MAR] → 数据总线 → MDR // 读出指令到MDR
+											MDR → IR // 指令送IR
+											PC + 1 → PC // PC自增（指向下条指令）
+										</div>
+									</div>
+									<div class="section">
+										<div class="section-label" style="color:#39D5D5">执行周期（以ADD [EA], R1为例）</div>
+										<div class="formula-block" style="color:#39D5D5">
+											EA → MAR // 有效地址送MAR
+											内存[MAR] → MDR // 取操作数
+											MDR + R1 → R1 // ALU运算，结果写回R1
+										</div>
+									</div>
+									<div class="section">
+										<div class="section-label" style="color:#39D5D5">间址周期（需要间接寻址时）</div>
+										<div class="kv-list">
+											<div class="kv"><span class="kv-dot" style="color:#39D5D5">▸</span>IR中的地址码 →
+												MAR → 内存 → MDR，MDR中的内容才是有效地址</div>
+											<div class="kv"><span class="kv-dot"
+													style="color:#39D5D5">▸</span>中断周期：保存PC（断点）到内存中断向量表，PC← 中断服务程序入口
+											</div>
+										</div>
+									</div>
+									<div class="section">
+										<div class="section-label" style="color:#39D5D5">一条指令的完整周期</div>
+										<div class="kv-list">
+											<div class="kv"><span class="kv-dot" style="color:#39D5D5">▸</span>取指 → [间址]
+												→ 执行 → [中断响应]</div>
+											<div class="kv"><span class="kv-dot"
+													style="color:#39D5D5">▸</span>机器周期（CPU周期）= 主存取数时间（最长操作决定周期长度）</div>
+											<div class="kv"><span class="kv-dot" style="color:#39D5D5">▸</span>时钟周期（节拍）=
+												CPU最小时间单位 = 1/主频</div>
+										</div>
+									</div>
+								</div>
+							</div>
+
+							<!-- 5.3 -->
+							<div class="node" style="--nc:#39D5D5;--ng:rgba(57,213,213,0.15)"
+								onclick="toggleNode(this)">
+								<div class="node-head">
+									<div class="node-title-row"><span class="node-title">控制器（硬布线 vs 微程序）</span><span
+											class="node-arrow">›</span></div>
+									<div class="node-meta"><span class="badge badge-hot">高频</span><span class="stars"
+											style="color:#39D5D5">★★★★☆</span></div>
+								</div>
+								<div class="node-body">
+									<div class="section">
+										<div class="section-label" style="color:#39D5D5">硬布线控制器</div>
+										<div class="kv-list">
+											<div class="kv"><span class="kv-dot"
+													style="color:#39D5D5">▸</span>原理：用组合逻辑电路（门电路）直接产生控制信号</div>
+											<div class="kv"><span class="kv-dot"
+													style="color:#39D5D5">▸</span>输入：指令操作码、条件码、时序信号 → 输出：各种控制信号</div>
+											<div class="kv"><span class="kv-dot"
+													style="color:#39D5D5">▸</span>优点：速度快（纯硬件，无需访存）；缺点：设计复杂，难以修改</div>
+											<div class="kv"><span class="kv-dot"
+													style="color:#39D5D5">▸</span>适用：RISC处理器</div>
+										</div>
+									</div>
+									<div class="section">
+										<div class="section-label" style="color:#39D5D5">微程序控制器</div>
+										<div class="kv-list">
+											<div class="kv"><span class="kv-dot"
+													style="color:#39D5D5">▸</span>原理：每条机器指令→一段微程序；微程序由微指令组成；微指令存于控制存储器CM（ROM）
+											</div>
+											<div class="kv"><span class="kv-dot" style="color:#39D5D5">▸</span>微指令 =
+												操作控制字段 + 顺序控制字段（下地址）</div>
+											<div class="kv"><span class="kv-dot"
+													style="color:#39D5D5">▸</span>优点：设计规整，易扩展，易修改（改ROM内容）</div>
+											<div class="kv"><span class="kv-dot"
+													style="color:#39D5D5">▸</span>缺点：每条微指令都要访问CM，速度较慢</div>
+										</div>
+									</div>
+									<div class="section">
+										<div class="section-label" style="color:#39D5D5">微指令编码方式</div>
+										<table class="mini-table">
+											<tr>
+												<th>编码方式</th>
+												<th>原理</th>
+												<th>优点</th>
+												<th>缺点</th>
+											</tr>
+											<tr>
+												<td>直接编码（水平型）</td>
+												<td>每位对应一个微操作</td>
+												<td>并行度高，速度快</td>
+												<td>微指令字长，CM大</td>
+											</tr>
+											<tr>
+												<td>字段直接编码</td>
+												<td>互斥微操作分组编码</td>
+												<td>折中</td>
+												<td>需译码延迟</td>
+											</tr>
+											<tr>
+												<td>间接编码（垂直型）</td>
+												<td>类似机器指令格式</td>
+												<td>字段短</td>
+												<td>并行度低，速度慢</td>
+											</tr>
+										</table>
+									</div>
+								</div>
+							</div>
+
+							<!-- 5.4 -->
+							<div class="node" style="--nc:#39D5D5;--ng:rgba(57,213,213,0.15)"
+								onclick="toggleNode(this)">
+								<div class="node-head">
+									<div class="node-title-row"><span class="node-title">指令流水线</span><span
+											class="node-arrow">›</span></div>
+									<div class="node-meta"><span class="badge badge-hot">必考</span><span
+											class="badge badge-calc">计算</span><span class="stars"
+											style="color:#39D5D5">★★★★★</span></div>
+								</div>
+								<div class="node-body">
+									<div class="section">
+										<div class="section-label" style="color:#39D5D5">流水线性能指标</div>
+										<div class="formula-block" style="color:#39D5D5">
+											流水线周期 Δt = max(各段时间) // 取最慢段
+											完成n条指令时间 = (k + n - 1) × Δt // k=流水段数
+											吞吐率 TP = n / [(k + n - 1) × Δt]
+											加速比 S = k×n×Δt / [(k + n - 1) × Δt] = k×n / (k + n - 1)
+											效率 E = S / k = n / (k + n - 1)
+											<div class="formula-comment">n→∞时，TP≈1/Δt，S→k，E→1（理论最优）</div>
+										</div>
+									</div>
+									<div class="section">
+										<div class="section-label" style="color:#39D5D5">流水线冒险（Hazard）</div>
+										<table class="mini-table">
+											<tr>
+												<th>类型</th>
+												<th>原因</th>
+												<th>解决方法</th>
+											</tr>
+											<tr>
+												<td>结构冒险</td>
+												<td>硬件资源冲突（如同一周期两条指令都要访存）</td>
+												<td>插气泡（NOP）；增加独立的指令Cache和数据Cache</td>
+											</tr>
+											<tr>
+												<td>数据冒险（RAW）</td>
+												<td>后指令需要前指令还未写回的结果</td>
+												<td>数据转发/旁路（Forwarding）；插入NOP等待</td>
+											</tr>
+											<tr>
+												<td>控制冒险</td>
+												<td>分支/跳转改变PC，已取的指令作废</td>
+												<td>分支预测（静态/动态）；延迟分支（分支后填充有用指令）</td>
+											</tr>
+										</table>
+									</div>
+									<div class="section">
+										<div class="section-label" style="color:#39D5D5">数据相关类型（RAW最危险）</div>
+										<div class="kv-list">
+											<div class="kv"><span class="kv-dot"
+													style="color:#39D5D5">▸</span><b>RAW（写后读）</b>：先写后读，读到旧值 → 最常见，需要处理
+											</div>
+											<div class="kv"><span class="kv-dot"
+													style="color:#39D5D5">▸</span><b>WAR（读后写）</b>：先读后写，写覆盖了还未读的值 →
+												乱序执行时出现</div>
+											<div class="kv"><span class="kv-dot"
+													style="color:#39D5D5">▸</span><b>WAW（写后写）</b>：两次写同一目的，顺序不对 → 乱序执行时出现
+											</div>
+										</div>
+									</div>
+									<div class="section">
+										<div class="section-label" style="color:#39D5D5">超标量与超流水</div>
+										<div class="kv-list">
+											<div class="kv"><span class="kv-dot"
+													style="color:#39D5D5">▸</span>超标量：多条流水线并行（宽发射），IPC > 1，需要编译器/硬件调度
+											</div>
+											<div class="kv"><span class="kv-dot"
+													style="color:#39D5D5">▸</span>超流水：提高流水段数（更细分），时钟周期更短，但冒险增加</div>
+											<div class="kv"><span class="kv-dot"
+													style="color:#39D5D5">▸</span>乱序执行：允许后续指令先于前面有依赖的指令执行</div>
+										</div>
+									</div>
+									<div class="tip-block"><strong>⚠
+											常考：</strong>画流水线时空图，计算完成n条指令的总时钟数。注意如果各段不等时，流水线周期取最慢段，其他段需要等待（插入气泡）。</div>
+								</div>
+							</div>
+
+							<!-- 5.5 -->
+							<div class="node" style="--nc:#39D5D5;--ng:rgba(57,213,213,0.15)"
+								onclick="toggleNode(this)">
+								<div class="node-head">
+									<div class="node-title-row"><span class="node-title">中断系统</span><span
+											class="node-arrow">›</span></div>
+									<div class="node-meta"><span class="badge badge-hot">高频</span><span class="stars"
+											style="color:#39D5D5">★★★★☆</span></div>
+								</div>
+								<div class="node-body">
+									<div class="section">
+										<div class="section-label" style="color:#39D5D5">中断分类</div>
+										<table class="mini-table">
+											<tr>
+												<th>类别</th>
+												<th>来源</th>
+												<th>例子</th>
+												<th>是否可屏蔽</th>
+											</tr>
+											<tr>
+												<td>外部中断（硬件）</td>
+												<td>CPU外部</td>
+												<td>I/O完成、时钟、电源故障</td>
+												<td>可屏蔽（INTR）/ 不可屏蔽（NMI）</td>
+											</tr>
+											<tr>
+												<td>内部异常</td>
+												<td>CPU执行中</td>
+												<td>除零、溢出、非法指令、缺页</td>
+												<td>不可屏蔽（硬件触发）</td>
+											</tr>
+											<tr>
+												<td>软中断/陷阱</td>
+												<td>软件指令（INT n）</td>
+												<td>系统调用</td>
+												<td>不可屏蔽</td>
+											</tr>
+										</table>
+									</div>
+									<div class="section">
+										<div class="section-label" style="color:#39D5D5">中断处理流程</div>
+										<div class="kv-list">
+											<div class="kv"><span class="kv-dot"
+													style="color:#39D5D5">①</span>当前指令执行完毕后，CPU检测中断请求</div>
+											<div class="kv"><span class="kv-dot" style="color:#39D5D5">②</span>关中断（CPU）→
+												保存断点（PC→栈/内存）→ 保存PSW</div>
+											<div class="kv"><span class="kv-dot" style="color:#39D5D5">③</span>识别中断源 →
+												转向中断服务程序（PC←ISR入口）</div>
+											<div class="kv"><span class="kv-dot"
+													style="color:#39D5D5">④</span>保护现场（保存寄存器）→ 开中断 → 执行ISR</div>
+											<div class="kv"><span class="kv-dot" style="color:#39D5D5">⑤</span>关中断 →
+												恢复现场 → 恢复PSW → 开中断 → RET（恢复PC）</div>
+										</div>
+									</div>
+									<div class="section">
+										<div class="section-label" style="color:#39D5D5">多重中断与中断屏蔽</div>
+										<div class="kv-list">
+											<div class="kv"><span class="kv-dot"
+													style="color:#39D5D5">▸</span>中断优先级：硬件故障>程序异常>外部I/O>软件中断</div>
+											<div class="kv"><span class="kv-dot"
+													style="color:#39D5D5">▸</span>高优先级中断可打断低优先级中断服务程序（开中断后）</div>
+											<div class="kv"><span class="kv-dot"
+													style="color:#39D5D5">▸</span>屏蔽字：1表示屏蔽该中断，0表示允许；中断服务程序中设置屏蔽字</div>
+										</div>
+										<div class="tip-block"><strong>⚠
+												考点：</strong>给出多个中断优先级和屏蔽字，分析中断嵌套的执行顺序——这是高频大题！要能画出中断嵌套时间图。</div>
+									</div>
+								</div>
+							</div>
+
+						</div>
+					</div>
+				</section>
+
+				<!-- ═══════════════ CH6 ═══════════════ -->
+				<section class="chapter" id="ch6">
+					<div class="chapter-header" onclick="toggleCh('ch6')">
+						<span class="ch-num"
+							style="color:#FF6B6B;border-color:rgba(255,107,107,0.4);background:rgba(255,107,107,0.08)">CH
+							06</span>
+						<span class="ch-title">总线与I/O系统</span>
+						<span class="ch-toggle" id="btn-ch6">▼</span>
+					</div>
+					<div class="chapter-line"></div>
+					<div id="body-ch6">
+						<div class="nodes-grid">
+
+							<!-- 6.1 -->
+							<div class="node" style="--nc:#FF6B6B;--ng:rgba(255,107,107,0.15)"
+								onclick="toggleNode(this)">
+								<div class="node-head">
+									<div class="node-title-row"><span class="node-title">总线结构与性能</span><span
+											class="node-arrow">›</span></div>
+									<div class="node-meta"><span class="badge badge-calc">计算</span><span class="stars"
+											style="color:#FF6B6B">★★★☆☆</span></div>
+								</div>
+								<div class="node-body">
+									<div class="section">
+										<div class="section-label" style="color:#FF6B6B">总线分类</div>
+										<div class="kv-list">
+											<div class="kv"><span class="kv-dot"
+													style="color:#FF6B6B">▸</span><b>数据总线</b>：双向传输，位数=机器字长（决定数据带宽）</div>
+											<div class="kv"><span class="kv-dot"
+													style="color:#FF6B6B">▸</span><b>地址总线</b>：单向（CPU→存储/I/O），位数决定最大寻址空间（2ⁿ字节）
+											</div>
+											<div class="kv"><span class="kv-dot"
+													style="color:#FF6B6B">▸</span><b>控制总线</b>：双向，控制信号（读/写/中断/复位/时钟）
+											</div>
+										</div>
+									</div>
+									<div class="section">
+										<div class="section-label" style="color:#FF6B6B">总线层次</div>
+										<table class="mini-table">
+											<tr>
+												<th>层次</th>
+												<th>位置</th>
+												<th>标准</th>
+											</tr>
+											<tr>
+												<td>片内总线</td>
+												<td>CPU芯片内部</td>
+												<td>专有</td>
+											</tr>
+											<tr>
+												<td>局部总线（系统总线）</td>
+												<td>CPU-主存-Cache</td>
+												<td>FSB前端总线</td>
+											</tr>
+											<tr>
+												<td>I/O总线</td>
+												<td>连接I/O设备</td>
+												<td>PCI、PCIe、USB</td>
+											</tr>
+											<tr>
+												<td>外部总线</td>
+												<td>计算机间</td>
+												<td>RS-232、USB等</td>
+											</tr>
+										</table>
+									</div>
+									<div class="section">
+										<div class="section-label" style="color:#FF6B6B">性能指标</div>
+										<div class="formula-block" style="color:#FF6B6B">
+											总线带宽 = 总线宽度（位）× 总线频率（Hz）/ 8 [字节/s]
+											例：32位总线，100MHz → 带宽 = 32×100M/8 = 400MB/s
+										</div>
+									</div>
+									<div class="section">
+										<div class="section-label" style="color:#FF6B6B">总线仲裁</div>
+										<table class="mini-table">
+											<tr>
+												<th>方式</th>
+												<th>原理</th>
+												<th>优点</th>
+												<th>缺点</th>
+											</tr>
+											<tr>
+												<td>链式查询</td>
+												<td>优先级信号串联传递</td>
+												<td>简单，易扩展</td>
+												<td>高优先级可能饥饿低</td>
+											</tr>
+											<tr>
+												<td>计数器查询</td>
+												<td>计数器循环查询</td>
+												<td>优先级可调</td>
+												<td>需要计数器</td>
+											</tr>
+											<tr>
+												<td>独立请求</td>
+												<td>每设备有独立请求线</td>
+												<td>速度快，灵活</td>
+												<td>控制线多</td>
+											</tr>
+										</table>
+									</div>
+								</div>
+							</div>
+
+							<!-- 6.2 -->
+							<div class="node" style="--nc:#FF6B6B;--ng:rgba(255,107,107,0.15)"
+								onclick="toggleNode(this)">
+								<div class="node-head">
+									<div class="node-title-row"><span class="node-title">I/O接口与编址</span><span
+											class="node-arrow">›</span></div>
+									<div class="node-meta"><span class="badge badge-hot">重点</span><span class="stars"
+											style="color:#FF6B6B">★★★★☆</span></div>
+								</div>
+								<div class="node-body">
+									<div class="section">
+										<div class="section-label" style="color:#FF6B6B">I/O接口功能</div>
+										<div class="kv-list">
+											<div class="kv"><span class="kv-dot"
+													style="color:#FF6B6B">▸</span>数据缓冲：速度匹配（CPU快，外设慢）</div>
+											<div class="kv"><span class="kv-dot"
+													style="color:#FF6B6B">▸</span>错误检测：检测外设故障，向CPU报告</div>
+											<div class="kv"><span class="kv-dot"
+													style="color:#FF6B6B">▸</span>控制：接收CPU命令，控制外设动作</div>
+											<div class="kv"><span class="kv-dot"
+													style="color:#FF6B6B">▸</span>状态报告：向CPU报告外设当前状态</div>
+											<div class="kv"><span class="kv-dot"
+													style="color:#FF6B6B">▸</span>中断管理：产生中断请求</div>
+										</div>
+									</div>
+									<div class="section">
+										<div class="section-label" style="color:#FF6B6B">两种编址方式</div>
+										<table class="mini-table">
+											<tr>
+												<th>方式</th>
+												<th>特点</th>
+												<th>访问指令</th>
+												<th>代表</th>
+											</tr>
+											<tr>
+												<td>统一编址（存储器映射）</td>
+												<td>I/O与内存共享地址空间，占用内存地址</td>
+												<td>MOV等普通内存指令</td>
+												<td>ARM</td>
+											</tr>
+											<tr>
+												<td>独立编址（I/O映射）</td>
+												<td>I/O有独立地址空间，不占内存地址</td>
+												<td>专用IN/OUT指令</td>
+												<td>x86</td>
+											</tr>
+										</table>
+									</div>
+								</div>
+							</div>
+
+							<!-- 6.3 -->
+							<div class="node" style="--nc:#FF6B6B;--ng:rgba(255,107,107,0.15)"
+								onclick="toggleNode(this)">
+								<div class="node-head">
+									<div class="node-title-row"><span class="node-title">I/O控制方式</span><span
+											class="node-arrow">›</span></div>
+									<div class="node-meta"><span class="badge badge-hot">必考</span><span class="stars"
+											style="color:#FF6B6B">★★★★★</span></div>
+								</div>
+								<div class="node-body">
+									<div class="section">
+										<div class="section-label" style="color:#FF6B6B">四种方式对比</div>
+										<table class="mini-table">
+											<tr>
+												<th>方式</th>
+												<th>CPU参与度</th>
+												<th>数据传输路径</th>
+												<th>适用场景</th>
+												<th>效率</th>
+											</tr>
+											<tr>
+												<td>程序查询（轮询）</td>
+												<td>全程占用CPU</td>
+												<td>外设→CPU→内存</td>
+												<td>简单低速设备</td>
+												<td>最低</td>
+											</tr>
+											<tr>
+												<td>程序中断</td>
+												<td>I/O完成才中断CPU</td>
+												<td>外设→CPU→内存</td>
+												<td>中低速I/O</td>
+												<td>较低</td>
+											</tr>
+											<tr>
+												<td>DMA</td>
+												<td>只在开始/结束时</td>
+												<td>外设→内存（直接）</td>
+												<td>高速大批量</td>
+												<td>高</td>
+											</tr>
+											<tr>
+												<td>通道控制</td>
+												<td>极少（只启动）</td>
+												<td>外设↔内存（通道控制）</td>
+												<td>大型机</td>
+												<td>最高</td>
+											</tr>
+										</table>
+									</div>
+									<div class="section">
+										<div class="section-label" style="color:#FF6B6B">DMA详解（重点！）</div>
+										<div class="kv-list">
+											<div class="kv"><span class="kv-dot"
+													style="color:#FF6B6B">▸</span>DMA控制器寄存器：内存地址寄存器、字数计数器、数据缓冲寄存器、控制/状态
+											</div>
+											<div class="kv"><span class="kv-dot" style="color:#FF6B6B">▸</span>DMA传输步骤：①
+												CPU初始化DMA（写起始地址和字数）→ ② DMA接管总线 → ③ 直接在I/O和内存间传数据 → ④ 传完后向CPU发中断</div>
+											<div class="kv"><span class="kv-dot"
+													style="color:#FF6B6B">▸</span>DMA与CPU争夺总线：周期挪用（每次挪一个总线周期）、CPU暂停、交替分时
+											</div>
+										</div>
+									</div>
+									<div class="section">
+										<div class="tip-block"><strong>⚠ 中断 vs
+												DMA：</strong>中断是指令级打断（一条指令执行完才响应），数据经过CPU；DMA是总线级打断（随时可挪用总线周期），数据不经过CPU，效率高得多。
+										</div>
+									</div>
+								</div>
+							</div>
+
+							<!-- 6.4 -->
+							<div class="node" style="--nc:#FF6B6B;--ng:rgba(255,107,107,0.15)"
+								onclick="toggleNode(this)">
+								<div class="node-head">
+									<div class="node-title-row"><span class="node-title">外设：磁盘与键盘</span><span
+											class="node-arrow">›</span></div>
+									<div class="node-meta"><span class="badge badge-calc">计算</span><span class="stars"
+											style="color:#FF6B6B">★★★☆☆</span></div>
+								</div>
+								<div class="node-body">
+									<div class="section">
+										<div class="section-label" style="color:#FF6B6B">磁盘性能（常考计算）</div>
+										<div class="formula-block" style="color:#FF6B6B">
+											平均寻道时间：约5~20ms（磁头移动到目标磁道）
+											平均旋转延迟：转速rpm → 延迟 = (60/rpm)/2 秒
+											传输时间：字节数 / (转速×每道字节数)
+											总存取时间 = 寻道时间 + 旋转延迟 + 传输时间
+											<div class="formula-comment">例：7200rpm，每道512扇区×512B=256KB，
+												读1扇区传输时间 = 512B/（7200/60×256KB）≈ 0.017ms</div>
+										</div>
+									</div>
+									<div class="section">
+										<div class="section-label" style="color:#FF6B6B">RAID磁盘阵列</div>
+										<table class="mini-table">
+											<tr>
+												<th>级别</th>
+												<th>原理</th>
+												<th>优点</th>
+												<th>缺点</th>
+											</tr>
+											<tr>
+												<td>RAID 0</td>
+												<td>条带化（无冗余）</td>
+												<td>速度最快</td>
+												<td>无容错</td>
+											</tr>
+											<tr>
+												<td>RAID 1</td>
+												<td>镜像（完全复制）</td>
+												<td>可靠性最高</td>
+												<td>利用率50%</td>
+											</tr>
+											<tr>
+												<td>RAID 5</td>
+												<td>分布式奇偶校验</td>
+												<td>速度+容错均衡</td>
+												<td>写入慢</td>
+											</tr>
+										</table>
+									</div>
+								</div>
+							</div>
+
+							<!-- 6.5 -->
+							<div class="node" style="--nc:#FF6B6B;--ng:rgba(255,107,107,0.15)"
+								onclick="toggleNode(this)">
+								<div class="node-head">
+									<div class="node-title-row"><span class="node-title">总线通信时序</span><span
+											class="node-arrow">›</span></div>
+									<div class="node-meta"><span class="badge badge-hot">重点</span><span class="stars"
+											style="color:#FF6B6B">★★★★☆</span></div>
+								</div>
+								<div class="node-body">
+									<div class="section">
+										<div class="section-label" style="color:#FF6B6B">四种总线通信方式</div>
+										<table class="mini-table">
+											<tr>
+												<th>方式</th>
+												<th>原理</th>
+												<th>特点</th>
+											</tr>
+											<tr>
+												<td>同步通信</td>
+												<td>统一时钟，固定时序</td>
+												<td>简单快速，要求所有设备速度一致</td>
+											</tr>
+											<tr>
+												<td>异步通信（不互锁）</td>
+												<td>固定等待时间，不握手</td>
+												<td>简单但不可靠</td>
+											</tr>
+											<tr>
+												<td>异步通信（半互锁）</td>
+												<td>发出请求等应答，但应答后不等确认</td>
+												<td>可靠性中等</td>
+											</tr>
+											<tr>
+												<td>异步通信（全互锁）</td>
+												<td>完整三次握手（请求→应答→确认）</td>
+												<td>最可靠，但最慢</td>
+											</tr>
+										</table>
+									</div>
+									<div class="section">
+										<div class="section-label" style="color:#FF6B6B">总线操作周期</div>
+										<div class="kv-list">
+											<div class="kv"><span class="kv-dot"
+													style="color:#FF6B6B">▸</span>申请分配：主设备申请总线使用权（仲裁）</div>
+											<div class="kv"><span class="kv-dot"
+													style="color:#FF6B6B">▸</span>寻址：主设备发出地址和命令（读/写）</div>
+											<div class="kv"><span class="kv-dot"
+													style="color:#FF6B6B">▸</span>传输：数据在主从设备间传输</div>
+											<div class="kv"><span class="kv-dot"
+													style="color:#FF6B6B">▸</span>释放：主设备释放总线使用权</div>
+										</div>
+									</div>
+								</div>
+							</div>
+
+						</div>
+					</div>
+				</section>
+
+			</main>
+		</div>
+
+		<script>
+			function toggleNode(el) {
+				el.classList.toggle('open');
+			}
+
+			function toggleCh(id) {
+				const b = document.getElementById('body-' + id);
+				const btn = document.getElementById('btn-' + id);
+				b.style.display = b.style.display === 'none' ? '' : 'none';
+				btn.classList.toggle('collapsed');
+			}
+
+			function navTo(id, el) {
+				document.getElementById(id).scrollIntoView({
+					behavior: 'smooth',
+					block: 'start'
+				});
+				document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+				el.classList.add('active');
+			}
+
+			// 滚动高亮
+			const chs = ['ch1', 'ch2', 'ch3', 'ch4', 'ch5', 'ch6'];
+			const navs = document.querySelectorAll('.nav-item');
+			const obs = new IntersectionObserver(entries => {
+				entries.forEach(e => {
+					if (e.isIntersecting) {
+						const i = chs.indexOf(e.target.id);
+						if (i >= 0) {
+							navs.forEach(n => n.classList.remove('active'));
+							navs[i].classList.add('active');
+						}
+					}
+				});
+			}, {
+				rootMargin: '-20% 0px -70% 0px'
+			});
+			chs.forEach(id => {
+				const el = document.getElementById(id);
+				if (el) obs.observe(el);
+			});
+
+			// 进度条
+			window.addEventListener('scroll', () => {
+				const t = document.body.scrollHeight - window.innerHeight;
+				document.getElementById('prog').style.width = Math.min(100, (window.scrollY / t) * 100) + '%';
+			});
+
+			// 搜索
+			function doSearch(q) {
+				q = q.trim().toLowerCase();
+				document.querySelectorAll('.node').forEach(node => {
+					if (!q) {
+						node.classList.remove('hidden-search');
+						return;
+					}
+					const text = node.innerText.toLowerCase();
+					node.classList.toggle('hidden-search', !text.includes(q));
+				});
+			}
+		</script>
+	</body>
+</html>
